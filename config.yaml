@@ -1,0 +1,25 @@
+server:
+  port: 8080
+  target: "http://localhost:9090"
+
+default_strategy: "token_bucket"
+
+endpoints:
+  - path: "/api/search"
+    strategy: "sliding_window"
+    requests: 100
+    window: "60s"
+  - path: "/api/submit"
+    strategy: "token_bucket"
+    rate: 10
+    burst: 20
+  - path: "/api/status"
+    strategy: "fixed_window"
+    requests: 1000
+    window: "60s"
+
+default_limit:
+  requests: 50
+  window: "60s"
+  rate: 5
+  burst: 10
